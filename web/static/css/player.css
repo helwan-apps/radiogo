@@ -1,0 +1,103 @@
+.player {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(180px, 2fr) auto auto;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 28px calc(12px + env(safe-area-inset-bottom));
+  background: var(--deep);
+  border-top: 1px solid var(--edge);
+}
+
+.np { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.np-text { min-width: 0; }
+.np-title {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.np-sub {
+  color: var(--muted);
+  font-size: .85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.player[data-state="error"] .np-sub { color: var(--signal); }
+
+/* The tuning dial: the one decorative element. It drifts while audio plays. */
+.dial {
+  position: relative;
+  height: 48px;
+  border-radius: var(--r-md);
+  background: var(--lagoon);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  overflow: hidden;
+}
+.dial-scale {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, var(--brass) 0 2px, transparent 2px),
+    linear-gradient(90deg, var(--muted) 0 1px, transparent 1px);
+  background-size: 40px 62%, 8px 32%;
+  background-position: 0 100%, 0 100%;
+  background-repeat: repeat-x;
+  opacity: .75;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.dial-needle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal);
+}
+
+.player[data-state="playing"] .dial-scale { animation: drift 7s linear infinite; }
+.player[data-state="loading"] .dial-needle { animation: seek 1s ease-in-out infinite; }
+
+@keyframes drift { to { background-position: -80px 100%, -80px 100%; } }
+@keyframes seek  { 50% { opacity: .25; } }
+
+.controls { display: flex; align-items: center; gap: 8px; }
+
+.play-btn {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--signal);
+  color: var(--signal-ink);
+  transition: transform .12s, opacity .15s;
+}
+.play-btn:hover:not(:disabled) { transform: scale(1.06); }
+.play-btn:disabled { opacity: .35; cursor: default; }
+.play-btn svg { width: 26px; height: 26px; fill: currentColor; stroke: currentColor; }
+
+.volume { display: flex; align-items: center; gap: 4px; }
+.volume input[type="range"] {
+  width: 110px;
+  height: 4px;
+  accent-color: var(--signal);
+}
+
+@media (max-width: 860px) {
+  .player {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "np controls"
+      "dial dial";
+    gap: 10px 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .np { grid-area: np; }
+  .controls { grid-area: controls; }
+  .dial { grid-area: dial; height: 28px; }
+  .volume { display: none; }
+}

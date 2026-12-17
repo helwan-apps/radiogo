@@ -1,0 +1,119 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  position: relative;
+  border-radius: var(--r-lg);
+  background: var(--deep);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  transition: background-color .15s, box-shadow .15s;
+}
+.card:hover { background: var(--tide); }
+.card.playing { box-shadow: inset 0 0 0 2px var(--signal); }
+
+.card-main {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px;
+  padding-inline-end: 56px; /* room for the heart */
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  text-align: start;
+}
+
+.card-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-meta {
+  color: var(--muted);
+  font-size: .85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card .fav {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 6px;
+  translate: 0 -50%;
+}
+[dir="rtl"] .card .fav { translate: 0 -50%; }
+
+/* Station artwork (also used in the player bar) */
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-md);
+  background: var(--tide);
+  color: var(--muted);
+  overflow: hidden;
+}
+.art img { width: 100%; height: 100%; object-fit: contain; padding: 6px; background: #fff1; }
+.art svg { width: 26px; height: 26px; }
+
+/* Equalizer overlay: only on the card that is playing */
+.art-box { position: relative; width: 56px; height: 56px; }
+.eq { display: none; border-radius: var(--r-md); }
+.card.playing .eq { display: flex; }
+.eq {
+  position: absolute;
+  inset: 0;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: 9px;
+  background: rgb(10 31 38 / .72);
+}
+.eq i {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--signal);
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite;
+}
+.eq i:nth-child(2) { animation-delay: -.3s; }
+.eq i:nth-child(3) { animation-delay: -.6s; }
+.card.paused .eq i { animation-play-state: paused; transform: scaleY(.35); }
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(.3); }
+  50%      { transform: scaleY(1); }
+}
+
+/* Loading skeletons, messages and pagination */
+.skeleton {
+  height: 84px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(90deg, var(--deep) 0%, var(--tide) 50%, var(--deep) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.status {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+.status:empty { display: none; }
+.status .btn { margin-top: 4px; }
+
+.more { display: grid; justify-items: center; padding-top: 24px; }

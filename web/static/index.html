@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A1F26">
+  <meta name="color-scheme" content="dark">
+  <title>راديو جو</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/sidebar.css">
+  <link rel="stylesheet" href="/css/stations.css">
+  <link rel="stylesheet" href="/css/player.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="/favicon.svg" alt="" width="36" height="36">
+        <span class="brand-name" data-i18n="appName"></span>
+        <button class="chip" id="btn-lang" type="button" data-i18n-aria="switchLang"></button>
+      </div>
+
+      <label class="field">
+        <span class="field-icon" data-icon="search"></span>
+        <input id="country-search" type="search" autocomplete="off" data-i18n-placeholder="searchCountries">
+      </label>
+
+      <nav class="shortcuts">
+        <button class="nav-item" id="nav-world" type="button" data-view="world">
+          <span class="nav-glyph" data-icon="globe"></span>
+          <span class="nav-label" data-i18n="world"></span>
+        </button>
+        <button class="nav-item" id="nav-favs" type="button" data-view="favorites">
+          <span class="nav-glyph" data-icon="heart"></span>
+          <span class="nav-label" data-i18n="favorites"></span>
+          <span class="nav-count" id="fav-count"></span>
+        </button>
+      </nav>
+
+      <ul class="country-list" id="country-list"></ul>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="btn-menu" type="button" data-icon="menu" data-i18n-aria="menu"></button>
+        <div class="heading">
+          <h1 class="heading-title" id="view-title"></h1>
+          <p class="heading-sub" id="view-sub"></p>
+        </div>
+        <div class="tools">
+          <label class="field field-wide">
+            <span class="field-icon" data-icon="search"></span>
+            <input id="station-search" type="search" autocomplete="off" data-i18n-placeholder="searchStations">
+          </label>
+          <select class="select" id="sort" data-i18n-aria="sortBy">
+            <option value="votes" data-i18n="sortVotes"></option>
+            <option value="clickcount" data-i18n="sortClicks"></option>
+            <option value="name" data-i18n="sortName"></option>
+            <option value="bitrate" data-i18n="sortBitrate"></option>
+          </select>
+        </div>
+      </header>
+
+      <section class="content" id="content" aria-live="polite">
+        <div class="grid" id="stations"></div>
+        <div class="status" id="status"></div>
+        <div class="more"><button class="btn" id="btn-more" type="button" hidden data-i18n="loadMore"></button></div>
+      </section>
+    </main>
+
+    <footer class="player" id="player" data-state="idle">
+      <div class="np">
+        <div class="art np-art" id="np-art"></div>
+        <div class="np-text">
+          <div class="np-title" id="np-title"></div>
+          <div class="np-sub" id="np-sub"></div>
+        </div>
+      </div>
+
+      <div class="dial" aria-hidden="true">
+        <div class="dial-scale"></div>
+        <div class="dial-needle"></div>
+      </div>
+
+      <div class="controls">
+        <button class="icon-btn" id="btn-np-fav" type="button" data-icon="heart" data-i18n-aria="addFav" disabled></button>
+        <button class="play-btn" id="btn-play" type="button" data-i18n-aria="play" disabled></button>
+      </div>
+
+      <div class="volume">
+        <button class="icon-btn" id="btn-mute" type="button" data-i18n-aria="mute"></button>
+        <input id="volume" type="range" min="0" max="1" step="0.01" data-i18n-aria="volume">
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

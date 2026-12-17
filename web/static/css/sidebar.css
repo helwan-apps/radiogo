@@ -1,0 +1,80 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 20px 16px 12px;
+  background: var(--deep);
+  border-inline-end: 1px solid var(--edge);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; padding-inline: 4px; }
+.brand-logo { border-radius: 10px; }
+.brand-name { font-size: 1.35rem; font-weight: 800; }
+
+.shortcuts { display: grid; gap: 4px; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  text-align: start;
+  color: var(--mist);
+}
+.nav-item:hover { background: var(--tide); }
+.nav-item.active { background: var(--tide); box-shadow: inset 0 0 0 1px var(--edge); }
+.nav-glyph { display: grid; place-items: center; width: 28px; color: var(--muted); }
+.nav-item.active .nav-glyph { color: var(--signal); }
+.nav-label { flex: 1; font-weight: 600; }
+.nav-count { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+
+.country-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-inline: -8px;
+  padding: 8px;
+  border-top: 1px solid var(--edge);
+}
+
+.country-list button {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  text-align: start;
+  color: var(--mist);
+}
+.country-list button:hover { background: var(--tide); }
+.country-list button.active { background: var(--tide); box-shadow: inset 0 0 0 1px var(--edge); }
+
+.flag { font-size: 1.35rem; line-height: 1; text-align: center; }
+.country-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.country-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.country-list button.active .country-count { color: var(--signal); }
+
+.list-empty { padding: 16px 12px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 30;
+    width: min(320px, 86vw);
+    transition: transform .22s ease;
+  }
+  [dir="rtl"] .sidebar { transform: translateX(100%); }
+  [dir="ltr"] .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: none; }
+}

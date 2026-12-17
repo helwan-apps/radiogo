@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=RadioGo
+Name[ar]=راديو جو
+GenericName=World Radio
+GenericName[ar]=راديو العالم
+Comment=Listen to radio stations from every country
+Comment[ar]=استمع إلى محطات الراديو من كل دول العالم
+Exec=radiogo
+Icon=radiogo
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=radio;fm;stations;world;music;راديو;
+StartupWMClass=radiogo
