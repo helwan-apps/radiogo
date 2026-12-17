@@ -1,21 +1,25 @@
 # Maintainer: Your Name <you@example.com>
 pkgname=radiogo
-pkgver=1.0.0
+pkgver=1.0.0.r2.ab42f1c
 pkgrel=1
 pkgdesc='World radio player: browse thousands of stations by country (Go + web UI)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/helwan-apps/radiogo'
 license=('MIT')
 depends=('glibc')
-makedepends=('go')
+makedepends=('go' 'git')
 optdepends=('chromium: open the player as a standalone app window'
             'xdg-utils: open the player in your default browser')
-# Create the tarball with `make dist` (it is written next to this file).
-source=("$pkgname-$pkgver.tar.gz")
+source=("$pkgname::git+$url.git")
 sha256sums=('SKIP')
 
+pkgver() {
+  cd "$pkgname"
+  printf "1.0.0.r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
 build() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname"
 
   export CGO_CPPFLAGS="${CPPFLAGS}"
   export CGO_CFLAGS="${CFLAGS}"
@@ -29,12 +33,12 @@ build() {
 }
 
 check() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname"
   go test ./...
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname"
 
   install -Dm755 radiogo "$pkgdir/usr/bin/radiogo"
   install -Dm644 packaging/radiogo.desktop "$pkgdir/usr/share/applications/radiogo.desktop"
